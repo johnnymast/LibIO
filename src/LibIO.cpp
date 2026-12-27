@@ -35,6 +35,18 @@
 #include "mouse/backends/WLRoots.hpp"
 #endif
 
+#if defined(WAYLAND_MONITOR)
+#include "monitor/backends/Wayland.hpp"
+#endif
+
+#if defined(X11_MONITOR)
+#include "monitor/backends/X11.hpp"
+#endif
+
+#if defined(WINDOWS_MONITOR)
+#include "monitor/backends/Win32.hpp"
+#endif
+
 
 namespace LibIO {
     MouseControls *GetMouseControls() {
@@ -68,6 +80,18 @@ namespace LibIO {
         return &Clipboard::Backends::X11::getInstance();
 #elif defined(WLROOTS_CLIPBOARD)
         return &Clipboard::Backends::WLRoots::getInstance();
+#else
+        return nullptr;
+#endif
+    }
+
+    MonitorControls *GetMonitorControls() {
+#if defined(WAYLAND_MONITOR)
+        return &Monitor::Backends::Wayland::getInstance();
+#elif defined(X11_MONITOR)
+        return &Monitor::Backends::X11::getInstance();
+#elif defined(WINDOWS_MONITOR)
+        return &Monitor::Backends::Win32::getInstance();
 #else
         return nullptr;
 #endif
