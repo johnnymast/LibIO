@@ -1,0 +1,4 @@
+C:/Users/jmast/CLionProjects/sparklebeat_cpp/libs/LibIO/build/CMakeFiles/LibIO.dir
+C:/Users/jmast/CLionProjects/sparklebeat_cpp/libs/LibIO/build/CMakeFiles/INSTALL.dir
+C:/Users/jmast/CLionProjects/sparklebeat_cpp/libs/LibIO/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/jmast/CLionProjects/sparklebeat_cpp/libs/LibIO/build/CMakeFiles/ZERO_CHECK.dir

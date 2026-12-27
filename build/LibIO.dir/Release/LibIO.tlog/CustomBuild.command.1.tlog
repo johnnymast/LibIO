@@ -1,0 +1,10 @@
+^C:\USERS\JMAST\CLIONPROJECTS\SPARKLEBEAT_CPP\LIBS\LIBIO\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/jmast/CLionProjects/sparklebeat_cpp/libs/LibIO -BC:/Users/jmast/CLionProjects/sparklebeat_cpp/libs/LibIO/build --check-stamp-file C:/Users/jmast/CLionProjects/sparklebeat_cpp/libs/LibIO/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

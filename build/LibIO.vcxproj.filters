@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\MouseControls.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\ClipboardControls.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\KeyboardControls.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\MonitorControls.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\LibIO.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\clipboard\backends\Win32.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\keyboard\backends\Win32.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\mouse\backends\Win32.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\monitor\backends\Win32.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\include\private\LibIO\MainThreadExecutor.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\monitor\backends\Win32.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{3124ECE9-4192-3CDA-853C-607F5BC8157C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{A28DFB50-FD5A-3D04-8821-B049F0E8C731}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

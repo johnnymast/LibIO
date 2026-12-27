@@ -1,0 +1,9 @@
+C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\MouseControls.cpp;C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\build\LibIO.dir\Release\MouseControls.obj
+C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\ClipboardControls.cpp;C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\build\LibIO.dir\Release\ClipboardControls.obj
+C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\KeyboardControls.cpp;C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\build\LibIO.dir\Release\KeyboardControls.obj
+C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\MonitorControls.cpp;C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\build\LibIO.dir\Release\MonitorControls.obj
+C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\LibIO.cpp;C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\build\LibIO.dir\Release\LibIO.obj
+C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\clipboard\backends\Win32.cpp;C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\build\LibIO.dir\Release\src\clipboard\backends\Win32.cpp.obj
+C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\keyboard\backends\Win32.cpp;C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\build\LibIO.dir\Release\src\keyboard\backends\Win32.cpp.obj
+C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\mouse\backends\Win32.cpp;C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\build\LibIO.dir\Release\src\mouse\backends\Win32.cpp.obj
+C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\src\monitor\backends\Win32.cpp;C:\Users\jmast\CLionProjects\sparklebeat_cpp\libs\LibIO\build\LibIO.dir\Release\src\monitor\backends\Win32.cpp.obj

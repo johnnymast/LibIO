@@ -1,0 +1,10 @@
+^C:\USERS\JMAST\CLIONPROJECTS\SPARKLEBEAT_CPP\LIBS\LIBIO\BUILD\CMAKEFILES\AF11DFD477025A5672E0461710613CE6\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/jmast/CLionProjects/sparklebeat_cpp/libs/LibIO -BC:/Users/jmast/CLionProjects/sparklebeat_cpp/libs/LibIO/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/jmast/CLionProjects/sparklebeat_cpp/libs/LibIO/build/LibIO.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
