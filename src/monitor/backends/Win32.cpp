@@ -13,7 +13,10 @@ namespace LibIO::Monitor::Backends {
     }
 
     BOOL CALLBACK Win32::MonitorEnumProc(HMONITOR hMonitor, HDC, LPRECT, LPARAM lParam) {
-        auto *result = static_cast<std::vector<MonitorInfo> *>(lParam);
+        // LPARAM is een integer (intptr_t), niet een pointer: integer->pointer
+        // mag niet met static_cast, dus reinterpret_cast (spiegelt de
+        // reinterpret_cast<LPARAM>(&result) bij de EnumDisplayMonitors-aanroep).
+        auto *result = reinterpret_cast<std::vector<MonitorInfo> *>(lParam);
 
         // MONITORINFOEX is een flat superset van MONITORINFO (bevestigd via
         // MS-docs): cbSize, rcMonitor, rcWork, dwFlags, szDevice. GetMonitorInfo

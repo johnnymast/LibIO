@@ -7,6 +7,10 @@
 #include <iostream>
 #include <thread>
 
+// Monitor-API (GetMonitorControls/GetMonitors) voor de werkelijke
+// screen-afmetingen in MoveCursor; zie de guard daar.
+#include "LibIO/LibIO.hpp"
+
 namespace LibIO::Mouse::Backends {
 
     static uint32_t timestamp_ms() {
@@ -75,13 +79,35 @@ namespace LibIO::Mouse::Backends {
         if (!pointer || !display)
             return;
 
+        // De width/height-argumenten van motion_absolute bepalen de
+        // referentie-coordinaten-ruimte. Vaste 1920x1080 gaf een verkeerde
+        // mapping op schermen met andere resolutie. Nu halen we de werkelijke
+        // afmetingen op uit de monitor-API.
+        //
+        // Guard (geen API-wijziging): als er geen monitor-backend is
+        // (GetMonitorControls() nullptr) of de lijst leeg is, vallen we
+        // terug op 1920x1080 zodat de muis-code nooit crasht.
+        int32_t refWidth  = 1920;
+        int32_t refHeight = 1080;
+
+        auto monitorControls = LibIO::GetMonitorControls();
+        if (monitorControls != nullptr) {
+            auto monitors = monitorControls->GetMonitors();
+            if (!monitors.empty()) {
+                // Eerste monitor als referentie. Bij multi-monitor is dit
+                // een best-effort benadering (volgorde niet gegarandeerd).
+                refWidth  = monitors[0].width;
+                refHeight = monitors[0].height;
+            }
+        }
+
         zwlr_virtual_pointer_v1_motion_absolute(
             pointer,
             0,
             x,
             y,
-            1920,
-            1080
+            refWidth,
+            refHeight
         );
 
         zwlr_virtual_pointer_v1_frame(pointer);

@@ -8,10 +8,11 @@
 </div>
 # LibIO
 
-A cross-platform library to control input devices (mouse and keyboard) on Windows and Linux environments.
+A cross-platform library to control input devices and inspect displays: keyboard, mouse, clipboard, and monitor enumeration, on Windows and Linux environments.
 
-- Windows: simulate keyboard presses and mouse actions using native Win32 APIs.
-- Linux: simulate input using X11/XTest extension for keyboard and mouse events.
+- Windows: keyboard, mouse, and clipboard via native Win32 APIs; monitor enumeration via the Win32 display API.
+- Linux (X11): keyboard, mouse, and clipboard via X11/XTest; monitor enumeration via X11/XRandR.
+- Linux (Wayland): keyboard, mouse, and clipboard on wlroots-based compositors; monitor enumeration via the `wl_output` protocol.
 
 This library is designed to be used by C++17/20 projects. It is organized to integrate with the libtest solution in this repository, and it is intended to be built with CMake.
    
@@ -26,8 +27,17 @@ This library is designed to be used by C++17/20 projects. It is organized to int
   - Click (left, right)
   - Scroll wheel
   - Move and click in a single operation
+- Clipboard control:
+  - Read and write the system clipboard
+  - Backends for Windows, X11, and wlroots-based Wayland compositors
+- Monitor enumeration:
+  - `MonitorControls::GetMonitors()` returns every display the platform advertises
+  - Each `MonitorInfo` carries output name, description, position, size, refresh rate (Hz), scale factor, and transform
+  - One unified shape across Windows (Win32), Linux X11 (XRandR), and Linux Wayland (`wl_output`)
+  - Order is not guaranteed; an empty list means no display is available
 - Platform abstractions:
-  - Windows and Linux (X11) implementations
+  - Windows (Win32), Linux X11, and Linux Wayland / wlroots implementations
+  - Backends are selected at build time via CMake options (see Build and Usage)
 - Lightweight and header-friendly usage patterns
 - Simple build via CMake
 
@@ -36,7 +46,20 @@ This library is designed to be used by C++17/20 projects. It is organized to int
 - Prerequisites
   - A C++ toolchain (GCC/Clang/MSVC)
   - CMake
-  - For Linux: X11 development libraries (Xlib, XTest)
+  - For Linux X11: X11 development libraries (Xlib, XTest, XRandR)
+  - For Linux Wayland: a Wayland client library / scanner (for the `wl_output` monitor backend)
+
+- Build options (CMake)
+  LibIO is configured through platform and feature switches. Enable at least one platform and one backend per feature you need:
+  - Platform: `WINDOWS_PLATFORM`, `X11_PLATFORM`, `WLROOTS_PLATFORM`, `WAYLAND_PLATFORM`
+  - Keyboard: `WINDOWS_KEYBOARD`, `X11_KEYBOARD`, `WLROOTS_KEYBOARD`
+  - Mouse: `WINDOWS_MOUSE`, `X11_MOUSE`, `WLROOTS_MOUSE`
+  - Clipboard: `WINDOWS_CLIPBOARD`, `X11_CLIPBOARD`, `WLROOTS_CLIPBOARD`
+  - Monitor: `WINDOWS_MONITOR`, `X11_MONITOR`, `WAYLAND_MONITOR`
+
+  For example, a full-featured Windows build:
+  `cmake -S . -B build -DWINDOWS_PLATFORM=ON -DWINDOWS_KEYBOARD=ON -DWINDOWS_MOUSE=ON -DWINDOWS_CLIPBOARD=ON -DWINDOWS_MONITOR=ON`
+  followed by `cmake --build build --config Release`.
 
 - Typical build steps (from repository root)
   - cd build
@@ -46,6 +69,8 @@ This library is designed to be used by C++17/20 projects. It is organized to int
 - Integration
   - Include headers from LibIO in your own project
   - Link against the generated library target (as defined by the repository’s CMake setup)
+
+For a full Windows build walkthrough (CLion + Visual Studio 2022 + MSVC), see [`Windows.md`](Windows.md).
 
 Note: This readme focuses on the libio component and its use within the repository context. If you need example usage code, I can provide minimal sample snippets for Windows and Linux.
 
@@ -74,9 +99,9 @@ Tips:
 
 ## Architecture and design notes
 
-- Cross-platform abstractions separate high-level input logic from platform-specific implementations.
-- Linux builds rely on X11/XTest to synthesize keyboard and mouse events.
-- Windows builds rely on Win32 APIs to simulate input events.
+- Cross-platform abstractions separate high-level logic from platform-specific implementations.
+- Keyboard, mouse, and clipboard use Win32 (Windows), X11/XTest (Linux X11), and wlroots (wlroots-based Wayland compositors) backends.
+- Monitor enumeration uses a dedicated backend per platform: Win32 display APIs (Windows), XRandR (Linux X11), and the `wl_output` protocol (Linux Wayland), all feeding the same `MonitorInfo` shape.
 - Static configuration (maps of key codes and special characters) is used to translate human-friendly key names into platform-specific representations.
 
 ## License
