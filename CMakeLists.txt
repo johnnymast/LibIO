@@ -71,6 +71,8 @@ add_library(${PROJECT_NAME} SHARED
 if (WINDOWS_PLATFORM)
     target_compile_definitions(${PROJECT_NAME} PUBLIC PLATFORM_WINDOWS)
 
+    target_compile_definitions(${PROJECT_NAME} PUBLIC WINDOWS_CLIPBOARD)
+
     target_sources(${PROJECT_NAME} PRIVATE
             src/clipboard/backends/Win32.cpp
             src/keyboard/backends/Win32.cpp
